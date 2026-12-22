@@ -35,7 +35,8 @@ func (p *Painter) NativeGlassSupported() bool { return p.e.ctx.NativeGlassSuppor
 // system's glass view, under the surface, shows what is under the window
 // there, as a WebView's page shows. What the element holds paints over
 // the glass. The element paints the hole with Draw: an app's Draw on it
-// replaces it. Where the surface has no glass, it does nothing.
+// replaces it. Calling NativeGlass again on the same element updates
+// its placement and tint. Where the surface has no glass, it does nothing.
 func (el Element) NativeGlass(spec NativeGlassSpec) Element {
 	id := el.node()
 	if id == 0 || !el.c.NativeGlassSupported() {

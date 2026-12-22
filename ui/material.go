@@ -194,7 +194,8 @@ func (t *Tester) SetPreferences(pr Preferences) {
 // To keep that state when the parameters change, the attached material
 // may implement UpdateMaterial(el Element, next Material) bool. Return
 // true after applying next in place, or false to attach next as usual.
-// Clearing the material always discards the attached instance.
+// The element marks its contents for painting on either path. Clearing
+// the material with Material(nil) discards the attached instance.
 type Material interface {
 	// PaintMaterial paints the material over box, rounded by radii (from
 	// the top-left corner clockwise), in DIPs, under the element's border
