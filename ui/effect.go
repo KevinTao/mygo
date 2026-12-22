@@ -393,8 +393,8 @@ func (el Element) Effect(fx ElementEffect) Element {
 // the bitmap is drawn again only as what is inside it changes: its style,
 // its children, its size or its place within a pixel, a Repaint of what
 // it holds, the theme. Its own Draw is part of what it holds, which a
-// Repaint of the element does not paint again: a drawing that changes
-// belongs in a child.
+// Repaint of the element does not paint again. Use InvalidateContent
+// when the drawing changes, or put the drawing in a child.
 //
 // The bitmap holds the element's box and what its shadows and focus ring
 // paint around it, and what its children paint beyond it unless it clips
