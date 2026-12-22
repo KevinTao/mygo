@@ -1,8 +1,9 @@
 package ui
 
 import (
-	"github.com/egoist/mygo/style"
 	"testing"
+
+	"github.com/egoist/mygo/style"
 )
 
 func TestThemeKeyCopies(t *testing.T) {
