@@ -4,12 +4,13 @@ import "maps"
 
 // ThemeKey names a value of type T a component library adds to a Theme.
 // Its identity is its address. Share the pointer between the code that
-// sets the value and the components that read it.
+// sets the value and the components that read it. A zero ThemeKey is
+// usable by address. Copying the key itself creates a different key.
 type ThemeKey[T any] struct {
 	_ byte // distinct keys must have distinct addresses
 }
 
-type themeExtensions map[any]any
+type themeExtensions = map[any]any
 
 // NewThemeKey returns a new key, independent of every other key, even
 // those of the same type.
@@ -20,9 +21,9 @@ type themeExtensions map[any]any
 func NewThemeKey[T any]() *ThemeKey[T] { return new(ThemeKey[T]) }
 
 // With returns a copy of base with k set to value. A nil base starts at
-// LightTheme. Copies made by WithAccent, WithPreferences and inactive
-// windows keep the values. Treat values as immutable: a slice or map,
-// for example, is shared with the caller, not deep-copied.
+// LightTheme. With panics on a nil key. Copies made by WithAccent,
+// WithPreferences and inactive windows keep the values. Treat them as
+// immutable. Copies share the underlying data of slices and maps.
 func (k *ThemeKey[T]) With(base *Theme, value T) *Theme {
 	if k == nil {
 		panic("ui: nil ThemeKey")

@@ -9,7 +9,8 @@ import (
 
 // Theme holds the colors and metrics of a window. Styles name its colors
 // through style.Palette, so that they follow the theme the window shows;
-// Resolve gives a color as the theme shows it.
+// Resolve gives a color as the theme shows it. Components can associate
+// their own values with derived themes using NewThemeKey.
 type Theme struct {
 	Dark bool
 	// DisableAutoDimming keeps disabled elements at their opacity, which
