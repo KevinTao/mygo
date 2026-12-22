@@ -1534,8 +1534,9 @@ func (e *engine) handle(fn func()) {
 	handle(fn)
 }
 
-// Theme returns the window's theme. A binding, memo or effect reading it
-// runs again when the theme changes; a view's body reads it as it is now.
+// Theme returns the window's theme. While building children of a Themed
+// it returns the local theme. A binding, memo or effect reading it tracks
+// the window theme. Use Element.Theme to follow a local theme in a binding.
 func (c *Context) Theme() *Theme {
 	readWindowValue(&c.e.themeSig)
 	if c.e.themed && c.parent != 0 {
