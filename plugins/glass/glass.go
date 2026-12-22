@@ -32,6 +32,8 @@ type Glass struct {
 	Style Style
 	// Tint colors the glass, by its alpha, as for a prominent button: an
 	// opaque tint lets a little of the glass show, as AppKit's does.
+	// Updating Tint on an interactive pane keeps its press and hover
+	// animations in progress while Native and Interactive stay the same.
 	Tint style.Color
 	// Interactive makes the glass grow a little while the element, or
 	// what is inside it, is pressed, and light its rim while the pointer
