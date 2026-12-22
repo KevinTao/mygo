@@ -48,6 +48,15 @@ func (el Element) NativeGlass(spec NativeGlassSpec) Element {
 		e.glass = g
 		e.afterFrame(g.place)
 	}
+	// A new tint for the same element updates its existing placement.
+	for _, ge := range g.elems {
+		if ge.id == id && ge.gen == el.gen {
+			ge.spec = spec
+			g.dirty = true
+			e.mark(id, dirtyPaint)
+			return el
+		}
+	}
 	ge := &glassElem{id: id, gen: el.gen, spec: spec}
 	g.elems = append(g.elems, ge)
 	g.dirty = true
