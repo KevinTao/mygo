@@ -1518,7 +1518,8 @@ func (p *Painter) Clip(r Rect, radius float32, fn func()) {
 	p.popClip()
 }
 
-// Theme returns the window's theme.
+// Theme returns the theme in effect for this drawing, including the
+// closest Themed and any inactive accent. See Element.Theme for bindings.
 func (p *Painter) Theme() *Theme { return p.e.theme }
 
 // text paints the text of a text node, from (x, y).

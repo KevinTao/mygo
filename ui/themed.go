@@ -49,10 +49,10 @@ type ThemeValue interface {
 // Themed returns a column whose elements show in the theme t rather than
 // the window's: their colors of the Palette resolve in t, their text
 // takes t's Font, FontSize and Text color, the widgets' metrics follow
-// its Spacing, Context.Theme returns t while they are made and
-// Painter.Theme while they paint, and the popovers, menus, tooltips,
-// dialogs and popups they open take t too. The column
-// paints t's Background, unless styled otherwise (a Transparent
+// its Spacing, Context.Theme returns t while they are made, Element.Theme
+// follows it in bindings, and Painter.Theme sees it while they paint.
+// Popovers, menus, tooltips, dialogs and popups they open take t too.
+// The column paints t's Background, unless styled otherwise (a Transparent
 // Background keeps what is behind it). The window, and what is made
 // outside the column, keep the window's theme. Light beside dark, as a
 // theme picker previews them:
