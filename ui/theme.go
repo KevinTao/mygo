@@ -104,6 +104,10 @@ type Theme struct {
 
 	// followed is what WithPreferences changed, nil where it has not.
 	followed *followedTheme
+
+	// extensions is shared by derived themes. Only ThemeKey.With
+	// changes it, by copying, so Theme remains comparable.
+	extensions *themeExtensions
 }
 
 // followedTheme is a theme before and after following the desktop's
