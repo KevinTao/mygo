@@ -364,8 +364,8 @@ func layerSide(n int) int {
 // a layer, which fx paints, nil for none. The content renders again only
 // as it changes, the element's style, its children or its size: a change
 // of the effect's own, as its uniforms', with Repaint paints the effect
-// alone. The element's Draw is part of its content; a drawing that
-// changes belongs in a child, whose Repaint renders the content again.
+// alone. The element's Draw is part of its content. Call InvalidateContent
+// when the data that Draw paints changes.
 func (el Element) Effect(fx ElementEffect) Element {
 	if id := el.node(); id != 0 {
 		e := el.c.e
