@@ -563,6 +563,8 @@ type engine struct {
 	// the Context's getters of them read, so that a binding reading one
 	// follows its changes (tracked.go): nil until one is read.
 	themeSig, prefsSig, zoomSig, localeSig, modsSig, dirSig changeSig
+	// themeMoves lets Element.Theme find its scope again after ReparentTo.
+	themeMoves changeSig
 
 	// insp is the window's inspector, in windows whose developer tools
 	// are on (inspector.go): nil elsewhere, and in builds without it
